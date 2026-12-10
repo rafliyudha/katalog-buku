@@ -32,6 +32,7 @@ async function DaftarKategori({ searchParams }) {
         <thead className="bg-slate-100">
           <tr>
             <th className="px-4 py-2">Nama</th>
+            <th className="px-4 py-2">Keterangan</th>
             <th className="px-4 py-2">Jumlah buku</th>
             <th className="px-4 py-2">Aksi</th>
           </tr>
@@ -40,6 +41,7 @@ async function DaftarKategori({ searchParams }) {
           {daftar.map((k) => (
             <tr key={k.id} className="border-t border-slate-200">
               <td className="px-4 py-2">{k.nama}</td>
+              <td className="px-4 py-2">{k.keterangan || "-"}</td>
               <td className="px-4 py-2">{k._count.buku}</td>
               <td className="space-x-3 px-4 py-2">
                 <Link href={`/kategori/${k.id}/ubah`} className="text-indigo-700 hover:underline">

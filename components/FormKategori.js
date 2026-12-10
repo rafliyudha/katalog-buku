@@ -13,7 +13,7 @@ export default function FormKategori({ action, kategori }) {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(skemaKategori),
-    defaultValues: { nama: kategori?.nama ?? "" },
+    defaultValues: { nama: kategori?.nama ?? "", keterangan: kategori?.keterangan ?? "" },
   });
 
   async function kirim(data) {
@@ -33,6 +33,11 @@ export default function FormKategori({ action, kategori }) {
         </label>
         <input id="nama" {...register("nama")} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
         {errors.nama && <p className="text-sm text-red-700">{errors.nama.message}</p>}
+      </div>
+      <div className="space-y-1">
+        <label htmlFor="keterangan" className="block font-medium">Keterangan</label>
+        <textarea id="keterangan" rows={3} {...register("keterangan")} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
+        {errors.keterangan && <p className="text-sm text-red-700">{errors.keterangan.message}</p>}
       </div>
       <div className="flex gap-3">
         <button
