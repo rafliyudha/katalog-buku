@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Kategori {
+  id   Int    @id @default(autoincrement())
+  nama String @unique @db.VarChar(50)
+  buku Buku[]
+
+  @@map("kategori")
+}
+
+model Buku {
+  id         Int      @id @default(autoincrement())
+  judul      String   @db.VarChar(150)
+  penulis    String   @db.VarChar(100)
+  tahun      Int      @db.SmallInt
+  stok       Int      @default(0)
+  kategoriId Int      @map("kategori_id")
+  kategori   Kategori @relation(fields: [kategoriId], references: [id])
+
+  @@map("buku")
+}
