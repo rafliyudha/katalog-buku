@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ambilSemuaBuku } from "@/lib/data";
+import { ambilSemuaBuku, ambilSemuaKategori } from "@/lib/data";
 import { hapusBuku } from "./actions";
 import Memuat from "@/components/Memuat";
 import Pesan from "@/components/Pesan";
@@ -24,11 +24,11 @@ export default function HalamanBuku({ searchParams }) {
 
 async function DaftarBuku({ searchParams }) {
   const { pesan, galat } = await searchParams;
-  const daftarBuku = await ambilSemuaBuku();
+  const [daftarBuku, daftarKategori] = await Promise.all([ambilSemuaBuku(), ambilSemuaKategori()]);
   return (
     <>
       <Pesan pesan={pesan} galat={galat} />
-      <TabelBuku daftarBuku={daftarBuku} hapusBuku={hapusBuku} />
+      <TabelBuku daftarBuku={daftarBuku} daftarKategori={daftarKategori} hapusBuku={hapusBuku} />
     </>
   );
 }
