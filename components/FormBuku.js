@@ -18,6 +18,7 @@ export default function FormBuku({ action, daftarKategori, buku }) {
     defaultValues: {
       judul: buku?.judul ?? "",
       penulis: buku?.penulis ?? "",
+      penerbit: buku?.penerbit ?? "",
       tahun: buku?.tahun ?? "",
       stok: buku?.stok ?? 0,
       kategoriId: buku?.kategoriId ?? "",
@@ -40,6 +41,9 @@ export default function FormBuku({ action, daftarKategori, buku }) {
       </Kolom>
       <Kolom label="Penulis" id="penulis" galat={errors.penulis}>
         <input id="penulis" {...register("penulis")} className={KELAS_INPUT} />
+      </Kolom>
+      <Kolom label="Penerbit" id="penerbit" galat={errors.penerbit}>
+        <input id="penerbit" {...register("penerbit")} className={KELAS_INPUT} />
       </Kolom>
       <div className="grid grid-cols-2 gap-4">
         <Kolom label="Tahun terbit" id="tahun" galat={errors.tahun}>

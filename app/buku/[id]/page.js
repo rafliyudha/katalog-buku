@@ -30,6 +30,8 @@ async function DetailBuku({ params, searchParams }) {
       <dl className="mt-4 grid grid-cols-3 gap-y-2 rounded-xl bg-white p-4 shadow-sm">
         <dt className="text-slate-500">Penulis</dt>
         <dd className="col-span-2">{buku.penulis}</dd>
+        <dt className="text-slate-500">Penerbit</dt>
+        <dd className="col-span-2">{buku.penerbit}</dd>
         <dt className="text-slate-500">Tahun terbit</dt>
         <dd className="col-span-2">{buku.tahun}</dd>
         <dt className="text-slate-500">Kategori</dt>

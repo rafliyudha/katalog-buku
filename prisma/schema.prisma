@@ -20,6 +20,7 @@ model Buku {
   id         Int      @id @default(autoincrement())
   judul      String   @db.VarChar(150)
   penulis    String   @db.VarChar(100)
+  penerbit   String   @default("-") @db.VarChar(100)
   tahun      Int      @db.SmallInt
   stok       Int      @default(0)
   kategoriId Int      @map("kategori_id")
